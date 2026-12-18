@@ -16,7 +16,7 @@ Checks whether a Windows computer meets Windows 11 upgrade requirements.
 Open PowerShell as Administrator:
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR-USERNAME/Beside-IT-Scripts/main/Windows-11/Run-Windows11-Compatibility.ps1 | iex
+irm https://raw.githubusercontent.com/faisalkhanms/Windows-11-Compatibility-Checker-Launcher/main/Run-Windows11-Compatibility.ps1 | iex
 ```
 
 ### Method 2 - Manual execution
