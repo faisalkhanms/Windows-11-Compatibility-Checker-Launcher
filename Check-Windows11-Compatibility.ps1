@@ -156,7 +156,16 @@ Write-Host "`n========== COMPATIBILITY RESULTS ==========" -ForegroundColor Cyan
 
 $Results | Format-Table Component, Detected, Requirement, Status -AutoSize -Wrap
 
-$ReportPath = "$env:USERPROFILE\Desktop\Windows11-Compatibility-Report.csv"
+# Detect actual Desktop location
+$DesktopPath = [Environment]::GetFolderPath("Desktop")
+
+# Fallback if Desktop folder is unavailable
+if ([string]::IsNullOrWhiteSpace($DesktopPath) -or
+    !(Test-Path $DesktopPath)) {
+    $DesktopPath = $env:TEMP
+}
+
+$ReportPath = Join-Path $DesktopPath "Windows11-Compatibility-Report.csv"
 
 $Results | Export-Csv -Path $ReportPath -NoTypeInformation -Encoding UTF8
 
